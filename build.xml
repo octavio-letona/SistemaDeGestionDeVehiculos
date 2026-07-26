@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="SistemaGestionVehiculosJavaFX" default="run" basedir=".">
+    <!-- Ejemplo: ant -Djavafx.sdk.path=C:\javafx-sdk-21 run -->
+    <property file="nbproject/project.properties"/>
+    <property name="src.dir" location="src"/>
+    <property name="build.dir" location="build"/>
+    <property name="classes.dir" location="${build.dir}/classes"/>
+    <property name="main.class" value="app.Main"/>
+
+    <target name="check-javafx">
+        <available file="${javafx.sdk.path}/lib/javafx.controls.jar" property="javafx.instalado"/>
+        <fail unless="javafx.instalado"
+              message="Indique la ruta del SDK: ant -Djavafx.sdk.path=C:\ruta\a\javafx-sdk-21 run"/>
+    </target>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+    </target>
+
+    <target name="compile" depends="check-javafx">
+        <mkdir dir="${classes.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${classes.dir}" includeantruntime="false" encoding="UTF-8" release="17">
+            <compilerarg line="--module-path &quot;${javafx.sdk.path}/lib&quot;"/>
+            <compilerarg line="--add-modules javafx.controls"/>
+        </javac>
+    </target>
+
+    <target name="run" depends="compile">
+        <java classname="${main.class}" fork="true" failonerror="true">
+            <classpath><pathelement location="${classes.dir}"/></classpath>
+            <jvmarg line="--module-path &quot;${javafx.sdk.path}/lib&quot;"/>
+            <jvmarg line="--add-modules javafx.controls"/>
+        </java>
+    </target>
+</project>
